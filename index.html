@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>OHARA STUDY HUB</title>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#172338;border-bottom:1px solid #29374d}
+.brand{font-size:24px;font-weight:800;letter-spacing:1px}
+.brand span{color:#54d6c8}
+.subtitle{color:#9baac0;font-size:13px;margin-top:7px}
+main{padding:20px;max-width:850px;margin:auto}
+.welcome{margin-bottom:25px}
+h1{font-size:25px;margin-bottom:8px}
+.muted{color:#9baac0;line-height:1.6}
+.panel{background:#1b2940;border:1px solid #34445e;border-radius:14px;padding:18px;margin-bottom:18px}
+h2{font-size:18px;margin-top:0}
+input,select,button{font:inherit}
+input[type=text],select{width:100%;padding:13px;border-radius:8px;border:1px solid #43536d;background:#101827;color:white;margin:8px 0 15px}
+.upload{display:block;padding:25px 15px;border:2px dashed #54d6c8;border-radius:12px;text-align:center;background:#14263a;margin:15px 0;cursor:pointer}
+.upload strong{display:block;color:#54d6c8;font-size:17px;margin-bottom:8px}
+.upload input{display:none}
+button{border:0;border-radius:9px;padding:13px 16px;background:#54d6c8;color:#10202b;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#34445e;color:white}
+.danger{background:#743b48;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.file{padding:12px;background:#101827;border:1px solid #34445e;border-radius:9px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.file-name{overflow-wrap:anywhere;font-size:13px}
+.file small{display:block;color:#9baac0;margin-top:5px}
+.file button{padding:8px;font-size:12px}
+.status{color:#54d6c8;margin-top:12px;line-height:1.5}
+footer{text-align:center;padding:25px;color:#8292a8;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">OHARA <span>STUDY HUB</span></div>
+ <div class="subtitle">Your personal academic learning and document workspace</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>Welcome to your Study Hub</h1>
+  <p class="muted">Organise your lecture materials, preserve your notes and prepare complete course documents for revision.</p>
+ </section>
+
+ <section class="panel">
+  <h2>1. Create a course document</h2>
+  <label for="course">Course name</label>
+  <input id="course" type="text" placeholder="e.g. MCB 307 — Immunology">
+
+  <label class="upload">
+   <strong>＋ Add PDFs and note photographs</strong>
+   <span class="muted">Select multiple PDF, JPG or PNG files from your phone.</span>
+   <input id="files" type="file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" multiple>
+  </label>
+
+  <p class="muted">Your selected files will appear below. You can change their order before combining them.</p>
+  <div id="fileList"></div>
+
+  <div class="actions">
+   <button id="build" disabled>Combine into one PDF</button>
+   <button id="clear" class="secondary" type="button">Clear selection</button>
+  </div>
+  <div id="status" class="status" aria-live="polite"></div>
+ </section>
+
+ <section class="panel">
+  <h2>How document compilation works</h2>
+  <p class="muted">PDF pages are copied into the new document. Photographs are added as full pages. Your original files are not modified.</p>
+  <p class="muted">For best results, use clear JPG or PNG photographs. Very large files may take longer to process.</p>
+ </section>
+</main>
+
+<footer>OHARA STUDY HUB · Built for learning</footer>
+
+<script>
+const picker = document.getElementById("files");
+const list = document.getElementById("fileList");
+const build = document.getElementById("build");
+const statusBox = document.getElementById("status");
+let selected = [];
+
+function formatSize(bytes){
+ return bytes < 1048576
+  ? (bytes/1024).toFixed(0)+" KB"
+  : (bytes/1048576).toFixed(1)+" MB";
+}
+
+function render(){
+ list.innerHTML = "";
+ selected.forEach((file,index)=>{
+  const row = document.createElement("div");
+  row.className = "file";
+
+  const info = document.createElement("div");
+  info.className = "file-name";
+  info.textContent = file.name;
+
+  const small = document.createElement("small");
+  small.textContent = formatSize(file.size);
+  info.appendChild(small);
+
+  const controls = document.createElement("div");
+  controls.className = "actions";
+
+  const up = document.createElement("button");
+  up.className = "secondary";
+  up.textContent = "↑";
+  up.disabled = index === 0;
+  up.onclick = ()=>move(index,-1);
+
+  const down = document.createElement("button");
+  down.className = "secondary";
+  down.textContent = "↓";
+  down.disabled = index === selected.length-1;
+  down.onclick = ()=>move(index,1);
+
+  const remove = document.createElement("button");
+  remove.className = "danger";
+  remove.textContent = "Remove";
+  remove.onclick = ()=>{
+   selected.splice(index,1);
+   render();
+  };
+
+  controls.append(up,down,remove);
+  row.append(info,controls);
+  list.appendChild(row);
+ });
+ build.disabled = selected.length === 0;
+}
+
+function move(index,direction){
+ const newIndex = index+direction;
+ if(newIndex<0 || newIndex>=selected.length) return;
+ [selected[index],selected[newIndex]] =
+ [selected[newIndex],selected[index]];
+ render();
+}
+
+picker.addEventListener("change",()=>{
+ const incoming = Array.from(picker.files);
+ for(const file of incoming){
+  const valid = file.type==="application/pdf" ||
+   ["image/jpeg","image/png","image/webp"].includes(file.type);
+  if(valid) selected.push(file);
+ }
+ picker.value="";
+ render();
+ statusBox.textContent = selected.length+" file(s) selected.";
+});
+
+document.getElementById("clear").onclick=()=>{
+ selected=[];
+ render();
+ statusBox.textContent="Selection cleared. Your original files are untouched.";
+};
+
+async function imageBytes(file){
+ const bytes = await file.arrayBuffer();
+ if(file.type==="image/jpeg" || file.type==="image/png"){
+  return {bytes,type:file.type};
+ }
+
+ const image = new Image();
+ const url = URL.createObjectURL(file);
+ try{
+  await new Promise((resolve,reject)=>{
+   image.onload=resolve;
+   image.onerror=reject;
+   image.src=url;
+  });
+  const canvas=document.createElement("canvas");
+  canvas.width=image.naturalWidth;
+  canvas.height=image.naturalHeight;
+  canvas.getContext("2d").drawImage(image,0,0);
+  const blob=await new Promise(resolve=>
+   canvas.toBlob(resolve,"image/jpeg",0.92)
+  );
+  if(!blob) throw new Error("Image conversion failed.");
+  return {bytes:await blob.arrayBuffer(),type:"image/jpeg"};
+ }finally{
+  URL.revokeObjectURL(url);
+ }
+}
+
+build.onclick=async()=>{
+ if(!selected.length) return;
+ if(!window.PDFLib){
+  statusBox.textContent="PDF library did not load. Check your internet connection and try again.";
+  return;
+ }
+
+ build.disabled=true;
+ statusBox.textContent="Preparing your course document. Please wait...";
+
+ try{
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const output=await PDFDocument.create();
+  const course=document.getElementById("course").value.trim() || "Course Notes";
+  output.setTitle(course+" - OHARA STUDY HUB");
+
+  for(let i=0;i<selected.length;i++){
+   const file=selected[i];
+   statusBox.textContent="Processing "+(i+1)+" of "+selected.length+": "+file.name;
+
+   if(file.type==="application/pdf"){
+    const source=await PDFDocument.load(await file.arrayBuffer());
+    const pages=await output.copyPages(source,source.getPageIndices());
+    pages.forEach(page=>output.addPage(page));
+   }else{
+    const result=await imageBytes(file);
+    const embedded=result.type==="image/png"
+     ? await output.embedPng(result.bytes)
+     : await output.embedJpg(result.bytes);
+
+    const page=output.addPage([595.28,841.89]);
+    const margin=24;
+    const scale=Math.min(
+     (595.28-margin*2)/embedded.width,
+     (841.89-margin*2)/embedded.height
+    );
+    const width=embedded.width*scale;
+    const height=embedded.height*scale;
+    page.drawImage(embedded,{
+     x:(595.28-width)/2,
+     y:(841.89-height)/2,
+     width,height
+    });
+   }
+  }
+
+  const pdfBytes=await output.save();
+  const blob=new Blob([pdfBytes],{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  const safeName=course.replace(/[^a-z0-9-_]+/gi,"_");
+  link.href=url;
+  link.download=safeName+"_OHARA_MASTER_NOTES.pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  statusBox.textContent="Success! Your combined PDF has been created. Check your Downloads folder.";
+ }catch(error){
+  console.error(error);
+  statusBox.textContent="Could not create the PDF: "+error.message+
+   ". Check whether the files are valid and try again.";
+ }finally{
+  build.disabled=selected.length===0;
+ }
+};
+</script>
+</body>
+</html>
