@@ -7,462 +7,1054 @@
 <title>OHARA STUDY HUB</title>
 
 <style>
-* { box-sizing: border-box; }
+:root {
+  --bg:#101522;
+  --panel:#1a2233;
+  --panel2:#222d40;
+  --text:#edf1f7;
+  --muted:#9ba8ba;
+  --accent:#a6b8d8;
+  --border:#344158;
+  --good:#82c7a5;
+  --danger:#dc8989;
+}
+
+* {
+  box-sizing:border-box;
+}
 
 body {
-  margin: 0;
-  padding: 18px;
-  font-family: Arial, sans-serif;
-  background: #0b1220;
-  color: #eef4ff;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  padding-bottom:100px;
 }
 
-header { text-align: center; margin: 12px 0 25px; }
-
-h1 { color: #55dfc0; margin-bottom: 7px; }
-
-.subtitle { color: #9eacc1; font-size: 14px; }
-
-.panel {
-  background: #152238;
-  padding: 17px;
-  border-radius: 14px;
-  margin-bottom: 18px;
+button,input,select {
+  font:inherit;
 }
 
-label { display: block; margin-bottom: 9px; font-weight: bold; }
-
-input[type="text"] {
-  width: 100%;
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid #42536c;
-  background: #0d192b;
-  color: white;
-  font-size: 16px;
+button {
+  cursor:pointer;
 }
 
-button, .upload {
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 13px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
+header {
+  padding:22px 18px 12px;
+  max-width:1000px;
+  margin:auto;
 }
 
-.upload {
-  display: block;
-  text-align: center;
-  background: #176b62;
-  color: white;
-  margin-top: 13px;
+.brand {
+  font-size:12px;
+  letter-spacing:4px;
+  color:var(--accent);
+  font-weight:bold;
 }
 
-input[type="file"] { display: none; }
-
-.primary {
-  background: #20b99c;
-  color: #071a1b;
-  width: 100%;
-  margin-top: 12px;
-  padding: 15px;
+header h1 {
+  font-size:27px;
+  margin:10px 0 5px;
 }
 
-.secondary { background: #30425c; color: white; }
-.danger { background: #783c4a; color: white; }
-.small { padding: 8px 11px; }
-
-#fileList { display: grid; gap: 13px; }
-
-.file-card {
-  background: #0d192b;
-  border: 1px solid #344660;
-  border-radius: 12px;
-  padding: 11px;
+header p {
+  color:var(--muted);
+  margin:0;
+  font-size:13px;
 }
 
-.preview {
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-  background: #08111f;
-  border-radius: 8px;
-  cursor: pointer;
+main {
+  max-width:1000px;
+  margin:auto;
+  padding:12px 16px;
 }
 
-.file-name {
-  font-size: 13px;
-  overflow-wrap: anywhere;
-  margin: 9px 0;
-  color: #d5e3f5;
+.page {
+  display:none;
 }
 
-.file-position { color: #55dfc0; font-size: 12px; }
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 9px;
+.page.active {
+  display:block;
 }
 
-.controls button { flex: 1; min-width: 65px; }
-
-.status {
-  color: #55dfc0;
-  font-size: 13px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
+.section-title {
+  font-size:20px;
+  margin:18px 0 12px;
 }
 
-#empty { color: #9eacc1; text-align: center; padding: 20px 0; }
-
-#modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: rgba(0,0,0,.92);
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin-bottom:13px;
 }
 
-#modal img {
-  max-width: 100%;
-  max-height: 85vh;
-  object-fit: contain;
+.card h3 {
+  margin:0 0 9px;
+  font-size:16px;
 }
 
-#modalClose {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: #30425c;
-  color: white;
+.muted {
+  color:var(--muted);
+  font-size:13px;
 }
 
-button:disabled { opacity: .4; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.stat {
+  background:var(--panel2);
+  border-radius:14px;
+  padding:14px;
+}
+
+.stat strong {
+  display:block;
+  font-size:24px;
+  margin-top:7px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.progress {
+  height:8px;
+  background:var(--panel2);
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+
+.progress div {
+  height:100%;
+  width:0;
+  background:var(--accent);
+  border-radius:20px;
+}
+
+.action {
+  background:var(--accent);
+  color:#101522;
+  border:0;
+  padding:11px 15px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.secondary {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px 13px;
+  border-radius:10px;
+}
+
+input,select {
+  width:100%;
+  padding:12px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  margin:6px 0 12px;
+}
+
+label {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.mission-item,.course-item,.exam-item {
+  background:var(--panel2);
+  padding:12px;
+  border-radius:11px;
+  margin:8px 0;
+}
+
+.mission-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.mission-item input {
+  width:20px;
+  margin:0;
+}
+
+.dock {
+  position:fixed;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 20px);
+  max-width:520px;
+  display:flex;
+  justify-content:space-around;
+  gap:4px;
+  padding:9px 5px;
+  background:#202a3aee;
+  border:1px solid var(--border);
+  border-radius:22px;
+  z-index:10;
+  box-shadow:0 8px 30px #0008;
+}
+
+.dock button {
+  flex:1;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:9px 2px;
+  border-radius:13px;
+  font-size:11px;
+}
+
+.dock button.active {
+  background:var(--accent);
+  color:#101522;
+  font-weight:bold;
+}
+
+.dock button span {
+  display:block;
+  font-size:18px;
+  margin-bottom:4px;
+}
+
+.theme-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+
+.theme-choice {
+  padding:12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--panel2);
+}
+
+.empty {
+  color:var(--muted);
+  text-align:center;
+  padding:18px;
+  font-size:13px;
+}
+
+@media(min-width:650px) {
+  .stats {
+    grid-template-columns:repeat(4,1fr);
+  }
+  .theme-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
+  <div class="brand">OHARA LEGACY</div>
   <h1>OHARA STUDY HUB</h1>
-  <div class="subtitle">Your academic documents, organised.</div>
+  <p>Your learning space. Your progress. Your legacy.</p>
 </header>
 
-<section class="panel">
-  <label for="courseName">Course or document name</label>
-  <input id="courseName" type="text" placeholder="Example: MCB 307 - Immunology">
+<main>
+</main>
 
-  <label class="upload" for="fileInput">＋ Add PDFs and pictures</label>
-  <input id="fileInput" type="file" accept=".pdf,image/jpeg,image/png,image/webp" multiple>
+<script>
+const courses = [
+ ["GST 312","Peace and Conflict Resolution",2],
+ ["ENT 312","Venture Creation",2],
+ ["MCB 307","Principle of Immunology",3],
+ ["MCB 309","Food Microbiology I",2],
+ ["MCB 324","Microbial Ecology",3],
+ ["MCB 398","Entrepreneurship and Microbiology",1],
+ ["MCB 322","Bacterial Diversity",3],
+ ["MCB 305","Fungi of Medical, Food and Industrial Importance",2],
+ ["ZOO 312","Biology of Tropical Parasites",2],
+ ["BCH 302 (310)","Chemistry and Metabolism of Carbohydrate",2],
+ ["MCB 312","Microbial Techniques and Scientific Writing",3],
+ ["MCB 316","Soil Microbiology",3],
+ ["MCB 321","Biodeterioration and Toxicology",2]
+];
 
-  <p class="subtitle">Select multiple files together. Arrange them before compilation.</p>
+const pages = ["Home","Library","Missions","Study","Profile"];
+
+function showPage(name) {
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".dock button").forEach(b=>b.classList.remove("active"));
+ const page=document.getElementById("page-"+name.toLowerCase());
+ if(page) page.classList.add("active");
+ const btn=document.getElementById("nav-"+name.toLowerCase());
+ if(btn) btn.classList.add("active");
+}
+
+function courseHTML() {
+ const target=document.getElementById("courseList");
+ target.innerHTML="";
+ courses.forEach(c=>{
+  const div=document.createElement("div");
+  div.className="course-item";
+  div.innerHTML="<strong>"+c[0]+"</strong><br><span class='muted'>"+c[1]+" · "+c[2]+" units</span>";
+  div.onclick=()=>{
+   document.getElementById("examCourse").value=c[0];
+   showPage("Study");
+  };
+  target.appendChild(div);
+ });
+}
+
+function renderDashboard() {
+ document.getElementById("courseCount").textContent=courses.length;
+ const completed=tasks.filter(t=>t.done).length;
+ document.getElementById("missionCount").textContent=completed;
+ document.getElementById("missionTotal").textContent=tasks.length;
+ document.getElementById("taskProgress").style.width=
+  (tasks.length?completed/tasks.length*100:0)+"%";
+ updatePerformance();
+}
+
+function updatePerformance() {
+ let weighted=0,units=0,gpa=0;
+ exams.forEach(e=>{
+  weighted+=e.score*e.units;
+  units+=e.units;
+  gpa+=gradePoint(e.score)*e.units;
+ });
+ const percentage=units?weighted/units:0;
+ const point=units?gpa/units:0;
+ document.getElementById("performanceScore").textContent=
+  units?percentage.toFixed(1)+"%":"--";
+ document.getElementById("performanceGPA").textContent=
+  units?point.toFixed(2)+"/4.0":"--";
+}
+
+function renderHome() {
+ renderDashboard();
+ const box=document.getElementById("homeMissions");
+ box.innerHTML="";
+ const today=localDate();
+ const todayTasks=tasks.filter(t=>t.date===today);
+ if(!todayTasks.length) {
+  box.innerHTML='<p class="empty">No missions planned for today yet.</p>';
+  return;
+ }
+ todayTasks.slice(0,5).forEach(t=>{
+  const row=document.createElement("div");
+  row.className="mission-item";
+  row.textContent=(t.done?"✓ ":"○ ")+t.title;
+  box.appendChild(row);
+ });
+}
+
+function renderLibrary() {
+ courseHTML();
+}
+
+</script>
+
+<section id="page-home" class="page active">
+ <h2 class="section-title">Command Centre</h2>
+ <div class="card">
+  <p class="muted">WELCOME BACK, SCHOLAR</p>
+  <h2>Your journey continues.</h2>
+  <p class="muted">Every focused session builds your academic legacy.</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><span>Courses</span><strong id="courseCount">13</strong></div>
+  <div class="stat"><span>Completed missions</span><strong id="missionCount">0</strong></div>
+  <div class="stat"><span>Planned missions</span><strong id="missionTotal">0</strong></div>
+  <div class="stat"><span>Study XP</span><strong id="xpCount">0</strong></div>
+ </div>
+
+ <h2 class="section-title">OHARA Performance</h2>
+ <div class="card">
+  <p class="muted">Weighted examination score</p>
+  <h2 id="performanceScore">--</h2>
+  <p class="muted">Weighted GPA-style score</p>
+  <h2 id="performanceGPA">--</h2>
+  <p class="muted">This is your internal OHARA score, not your official UNIBEN CGPA.</p>
+ </div>
+
+ <h2 class="section-title">Today's missions</h2>
+ <div class="card">
+  <div id="homeMissions"></div>
+  <div class="progress"><div id="taskProgress"></div></div>
+  <button class="action" onclick="showPage('Missions')">Open missions</button>
+ </div>
+
+ <h2 class="section-title">Our January milestone</h2>
+ <div class="card">
+  <p>30 December — Dashboard and themes</p>
+  <p>31 December — Course library</p>
+  <p>1 January — Missions and planner</p>
+  <p>2 January — Exam scoring and achievements</p>
+  <p>3 January — Final testing and improvements</p>
+ </div>
 </section>
 
-<section class="panel">
-  <h3>Selected documents</h3>
-  <div id="fileList"></div>
-  <div id="empty">No files selected yet.</div>
-  <div id="status" class="status">Ready.</div>
-
-  <button class="primary" id="build">Combine into one PDF</button>
-  <button class="secondary" id="clear" style="width:100%;margin-top:9px;">Clear selection</button>
+<section id="page-library" class="page">
+ <h2 class="section-title">Academic Library</h2>
+ <div class="card">
+  <h3>300L Course Collection</h3>
+  <p class="muted">Your registered courses and credit units.</p>
+  <div id="courseList"></div>
+ </div>
 </section>
 
-<div id="modal">
-  <button id="modalClose">Close ✕</button>
-  <img id="modalImage" alt="Large document preview">
-</div>
+<nav class="dock">
+ <button id="nav-home" class="active" onclick="showPage('Home')"><span>⌂</span>Home</button>
+ <button id="nav-library" onclick="showPage('Library')"><span>▤</span>Library</button>
+ <button id="nav-missions" onclick="showPage('Missions')"><span>◈</span>Missions</button>
+ <button id="nav-study" onclick="showPage('Study')"><span>✦</span>Study</button>
+ <button id="nav-profile" onclick="showPage('Profile')"><span>◎</span>Profile</button>
+</nav>
+
+<section id="page-missions" class="page">
+ <h2 class="section-title">Mission Control</h2>
+
+ <div class="card">
+  <h3>Choose your mission date</h3>
+  <input type="date" id="missionDate" onchange="renderMissions()">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="secondary" onclick="changeMissionDate(-1)">Previous</button>
+   <button class="secondary" onclick="setToday()">Today</button>
+   <button class="secondary" onclick="changeMissionDate(1)">Next day</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Daily checklist</h3>
+  <p class="muted">Complete missions to earn 10 XP each.</p>
+  <div id="missionList"></div>
+  <div class="progress"><div id="missionProgress"></div></div>
+  <p class="muted" id="missionSummary"></p>
+ </div>
+
+ <div class="card">
+  <h3>Create your own mission</h3>
+  <label>Mission description</label>
+  <input id="newMission" placeholder="What do you want to accomplish?">
+  <button class="action" onclick="addMission()">Add mission</button>
+ </div>
+
+ <div class="card">
+  <h3>Carry unfinished missions forward</h3>
+  <button class="secondary" onclick="carryMissions()">Move unfinished tasks to tomorrow</button>
+ </div>
+</section>
+
+<section id="page-study" class="page">
+ <h2 class="section-title">Study Centre</h2>
+
+ <div class="card">
+  <h3>Record examination result</h3>
+  <label>Course</label>
+  <select id="examCourse">
+   <option value="">Choose a course</option>
+   <option>GST 312</option>
+   <option>ENT 312</option>
+   <option>MCB 307</option>
+   <option>MCB 309</option>
+   <option>MCB 324</option>
+   <option>MCB 398</option>
+   <option>MCB 322</option>
+   <option>MCB 305</option>
+   <option>ZOO 312</option>
+   <option>BCH 302 (310)</option>
+   <option>MCB 312</option>
+   <option>MCB 316</option>
+   <option>MCB 321</option>
+  </select>
+
+  <label>Course credit units</label>
+  <input id="examUnits" type="number" min="1" max="10" placeholder="Enter units">
+
+  <label>Examination score (%)</label>
+  <input id="examScore" type="number" min="0" max="100" placeholder="0–100">
+
+  <button class="action" onclick="addExam()">Save result</button>
+ </div>
+
+ <div class="card">
+  <h3>Examination history</h3>
+  <div id="examList"></div>
+ </div>
+
+ <div class="card">
+  <h3>PDF and Image Workshop</h3>
+  <p class="muted">Your document tools will be connected in Part 4.</p>
+  <button class="secondary" onclick="document.getElementById('fileTools').scrollIntoView({behavior:'smooth'})">Open document tools</button>
+ </div>
+
+ <div id="fileTools"></div>
+</section>
+
+<section id="page-profile" class="page">
+ <h2 class="section-title">Scholar Profile</h2>
+
+ <div class="card">
+  <h3>OHARA identity</h3>
+  <p>OHARA STUDY HUB</p>
+  <p class="muted">Build knowledge. Track progress. Create your legacy.</p>
+ </div>
+
+ <div class="card">
+  <h3>Choose your atmosphere</h3>
+  <p class="muted">Switch between dark colour palettes.</p>
+  <div class="theme-grid">
+   <button class="theme-choice" onclick="setTheme('midnight')">Midnight Navy</button>
+   <button class="theme-choice" onclick="setTheme('forest')">Forest Green</button>
+   <button class="theme-choice" onclick="setTheme('burgundy')">Deep Burgundy</button>
+   <button class="theme-choice" onclick="setTheme('ocean')">Slate Blue</button>
+   <button class="theme-choice" onclick="setTheme('plum')">Dark Plum</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Your achievements</h3>
+  <p id="achievementText" class="muted">Your achievements will grow as you complete missions.</p>
+ </div>
+
+ <div class="card">
+  <h3>Your data</h3>
+  <p class="muted">Your missions, exam records and theme are saved in this browser on this device. They do not automatically sync to other devices.</p>
+ </div>
+</section>
+
+<script>
+const storageKey="oharaStudyHubV3";
+
+function localDate(date=new Date()) {
+ const y=date.getFullYear();
+ const m=String(date.getMonth()+1).padStart(2,"0");
+ const d=String(date.getDate()).padStart(2,"0");
+ return y+"-"+m+"-"+d;
+}
+
+function gradePoint(score) {
+ if(score>=70) return 4;
+ if(score>=60) return 3;
+ if(score>=50) return 2;
+ if(score>=40) return 1;
+ return 0;
+}
+
+function loadData() {
+ try {
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved) {
+   tasks=Array.isArray(saved.tasks)?saved.tasks:[];
+   exams=Array.isArray(saved.exams)?saved.exams:[];
+   return saved.theme||"midnight";
+  }
+ } catch(error) {
+  console.log("Starting new OHARA data.");
+ }
+ tasks=[];
+ exams=[];
+ return "midnight";
+}
+
+function saveData() {
+ localStorage.setItem(storageKey,JSON.stringify({
+  tasks:tasks,
+  exams:exams,
+  theme:currentTheme
+ }));
+ renderHome();
+}
+
+let tasks=[];
+let exams=[];
+let currentTheme="midnight";
+
+function seedMissions() {
+ if(tasks.length) return;
+ const plans=[
+  ["2026-12-30",[
+   "Build the dashboard and mobile navigation",
+   "Add colour themes",
+   "Test the existing PDF and picture tools"
+  ]],
+  ["2026-12-31",[
+   "Review the 300L course library",
+   "Check course names and credit units",
+   "Test course selection"
+  ]],
+  ["2027-01-01",[
+   "Test the daily mission planner",
+   "Create missions for tomorrow",
+   "Check that tasks remain after refresh"
+  ]],
+  ["2027-01-02",[
+   "Test examination score entry",
+   "Check weighted performance and GPA",
+   "Test XP and achievements"
+  ]],
+  ["2027-01-03",[
+   "Test all navigation sections",
+   "Test the PDF workshop",
+   "Complete final improvements"
+  ]]
+ ];
+ plans.forEach(([date,list])=>{
+  list.forEach(title=>tasks.push({
+   id:Date.now()+Math.random(),
+   date:date,
+   title:title,
+   done:false,
+   automatic:true
+  }));
+ });
+}
+
+function renderMissions() {
+ const date=document.getElementById("missionDate").value||localDate();
+ document.getElementById("missionDate").value=date;
+ const list=document.getElementById("missionList");
+ list.innerHTML="";
+ const daily=tasks.filter(t=>t.date===date);
+ if(!daily.length) {
+  list.innerHTML='<p class="muted">No missions planned for this day yet. Add one below.</p>';
+ }
+ daily.forEach(task=>{
+  const row=document.createElement("div");
+  row.className="mission-item";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=task.done;
+  check.onchange=()=>{
+   task.done=check.checked;
+   saveData();
+   renderMissions();
+  };
+  const title=document.createElement("span");
+  title.textContent=task.title;
+  title.style.flex="1";
+  if(task.done) title.style.textDecoration="line-through";
+  const remove=document.createElement("button");
+  remove.className="secondary";
+  remove.textContent="×";
+  remove.onclick=()=>{
+   tasks=tasks.filter(t=>t.id!==task.id);
+   saveData();
+   renderMissions();
+  };
+  row.append(check,title,remove);
+  list.appendChild(row);
+ });
+ const done=daily.filter(t=>t.done).length;
+ document.getElementById("missionProgress").style.width=
+  (daily.length?done/daily.length*100:0)+"%";
+ document.getElementById("missionSummary").textContent=
+  done+" of "+daily.length+" missions completed";
+ document.getElementById("xpCount").textContent=
+  tasks.filter(t=>t.done).length*10;
+ document.getElementById("achievementText").textContent=
+  tasks.filter(t=>t.done).length>=5?
+  "Mission Builder: You have completed at least five missions!":
+  "Complete five missions to unlock your first achievement.";
+ renderHome();
+}
+
+function addMission() {
+ const field=document.getElementById("newMission");
+ const title=field.value.trim();
+ if(!title) {
+  alert("Enter a mission first.");
+  return;
+ }
+ tasks.push({
+  id:Date.now()+Math.random(),
+  date:document.getElementById("missionDate").value||localDate(),
+  title:title,
+  done:false,
+  automatic:false
+ });
+ field.value="";
+ saveData();
+ renderMissions();
+}
+
+function changeMissionDate(amount) {
+ const date=document.getElementById("missionDate").value||localDate();
+ const next=new Date(date+"T12:00:00");
+ next.setDate(next.getDate()+amount);
+ document.getElementById("missionDate").value=localDate(next);
+ renderMissions();
+}
+
+function setToday() {
+ document.getElementById("missionDate").value=localDate();
+ renderMissions();
+}
+
+function carryMissions() {
+ const date=document.getElementById("missionDate").value||localDate();
+ const tomorrow=new Date(date+"T12:00:00");
+ tomorrow.setDate(tomorrow.getDate()+1);
+ const nextDate=localDate(tomorrow);
+ const unfinished=tasks.filter(t=>t.date===date&&!t.done);
+ unfinished.forEach(t=>{
+  tasks.push({
+   id:Date.now()+Math.random(),
+   date:nextDate,
+   title:t.title,
+   done:false,
+   automatic:false
+  });
+ });
+ saveData();
+ document.getElementById("missionDate").value=nextDate;
+ renderMissions();
+ alert("Unfinished missions copied to tomorrow.");
+}
+
+function addExam() {
+ const course=document.getElementById("examCourse").value;
+ const units=Number(document.getElementById("examUnits").value);
+ const score=Number(document.getElementById("examScore").value);
+ if(!course||!units||!Number.isFinite(score)||score<0||score>100) {
+  alert("Enter a course, valid units and a score from 0 to 100.");
+  return;
+ }
+ exams.push({course:course,units:units,score:score});
+ saveData();
+ renderExams();
+ document.getElementById("examScore").value="";
+}
+
+function renderExams() {
+ const list=document.getElementById("examList");
+ list.innerHTML="";
+ if(!exams.length) {
+  list.innerHTML='<p class="empty">No examination results recorded yet.</p>';
+ }
+ exams.forEach((e,i)=>{
+  const row=document.createElement("div");
+  row.className="exam-item";
+  row.textContent=e.course+" · "+e.score+"% · "+e.units+" units · "+gradePoint(e.score)+"/4.0";
+  const remove=document.createElement("button");
+  remove.className="secondary";
+  remove.textContent="Remove";
+  remove.style.marginLeft="8px";
+  remove.onclick=()=>{
+   exams.splice(i,1);
+   saveData();
+   renderExams();
+  };
+  row.appendChild(remove);
+  list.appendChild(row);
+ });
+ updatePerformance();
+}
+
+function setTheme(theme) {
+ const themes={
+  midnight:["#101522","#1a2233","#222d40","#edf1f7","#9ba8ba","#a6b8d8"],
+  forest:["#101a18","#1b2a25","#263a31","#edf3ed","#a5b8aa","#91b99d"],
+  burgundy:["#1c1118","#2a1a24","#392431","#f4eaf0","#bda6b3","#c49aaf"],
+  ocean:["#111a25","#1b2939","#27384b","#eaf0f6","#a4b5c8","#8eaccb"],
+  plum:["#191421","#282033","#372a43","#f0ebf5","#b6a9c4","#b69acb"]
+ };
+ const c=themes[theme]||themes.midnight;
+ const root=document.documentElement.style;
+ root.setProperty("--bg",c[0]);
+ root.setProperty("--panel",c[1]);
+ root.setProperty("--panel2",c[2]);
+ root.setProperty("--text",c[3]);
+ root.setProperty("--muted",c[4]);
+ root.setProperty("--accent",c[5]);
+ currentTheme=theme;
+ saveData();
+}
+
+function startMissions() {
+ currentTheme=loadData();
+ seedMissions();
+ setTheme(currentTheme);
+ document.getElementById("missionDate").value=localDate();
+ renderMissions();
+ renderExams();
+ renderLibrary();
+ renderHome();
+}
+</script>
+
+<style>
+.file-preview {
+ width:100%;
+ max-height:180px;
+ object-fit:contain;
+ background:#111;
+ border-radius:10px;
+ margin-top:8px;
+}
+.file-actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-top:9px;
+}
+.file-actions button {
+ padding:8px 10px;
+}
+#previewModal {
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000e;
+ z-index:50;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+#previewModal img {
+ max-width:100%;
+ max-height:85vh;
+ object-fit:contain;
+}
+</style>
 
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
-const input = document.getElementById("fileInput");
-const list = document.getElementById("fileList");
-const empty = document.getElementById("empty");
-const statusBox = document.getElementById("status");
-const buildButton = document.getElementById("build");
-const clearButton = document.getElementById("clear");
+let selectedFiles=[];
 
-let files = [];
-
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-}
-
-function status(message) {
-  statusBox.textContent = message;
-}
-
-function isImage(file) {
-  return file.type.startsWith("image/");
-}
-
-function isPDF(file) {
-  return file.type === "application/pdf" ||
-         file.name.toLowerCase().endsWith(".pdf");
-}
-
-input.addEventListener("change", () => {
-  const selected = Array.from(input.files);
-
-  for (const file of selected) {
-    if (!isImage(file) && !isPDF(file)) continue;
-
-    files.push({
-      file,
-      rotation: 0,
-      previewURL: isImage(file) ? URL.createObjectURL(file) : null,
-      preview: null
-    });
-  }
-
-  input.value = "";
-  renderList();
-});
-
-async function makePDFPreview(item, image) {
-  try {
-    if (!window.pdfjsLib) {
-      image.alt = "PDF preview library unavailable";
-      return;
-    }
-
-    const data = await item.file.arrayBuffer();
-    const pdf = await pdfjsLib.getDocument({data}).promise;
-    const page = await pdf.getPage(1);
-    const viewport = page.getViewport({scale: 0.8});
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d");
-
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    await page.render({canvasContext: context, viewport}).promise;
-    image.src = canvas.toDataURL("image/jpeg", 0.8);
-    item.preview = image.src;
-    pdf.destroy();
-  } catch (error) {
-    image.alt = "PDF preview unavailable";
-  }
-}
-
-function renderList() {
-  list.innerHTML = "";
-  empty.style.display = files.length ? "none" : "block";
-
-  files.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "file-card";
-
-    const preview = document.createElement("img");
-    preview.className = "preview";
-    preview.alt = "Document preview";
-
-    if (isImage(item.file)) {
-      preview.src = item.previewURL;
-      preview.style.transform = `rotate(${item.rotation}deg)`;
-    } else {
-      preview.alt = "Loading PDF first page preview...";
-      makePDFPreview(item, preview);
-    }
-
-    preview.addEventListener("click", () => {
-      const source = item.preview || item.previewURL;
-      if (!source) return;
-      document.getElementById("modalImage").src = source;
-      document.getElementById("modalImage").style.transform =
-        `rotate(${item.rotation}deg)`;
-      document.getElementById("modal").style.display = "flex";
-    });
-
-    const name = document.createElement("div");
-    name.className = "file-name";
-    name.textContent = item.file.name;
-
-    const position = document.createElement("div");
-    position.className = "file-position";
-    position.textContent = `Position ${index + 1} of ${files.length}`;
-
-    const controls = document.createElement("div");
-    controls.className = "controls";
-
-    function addButton(label, action, className = "secondary") {
-      const button = document.createElement("button");
-      button.textContent = label;
-      button.className = className + " small";
-      button.addEventListener("click", action);
-      controls.appendChild(button);
-    }
-
-    addButton("↑ Up", () => move(index, -1));
-    addButton("↓ Down", () => move(index, 1));
-
-    if (isImage(item.file)) {
-      addButton("↶ Rotate", () => rotate(index, -90));
-      addButton("↷ Rotate", () => rotate(index, 90));
-    }
-
-    addButton("Remove", () => remove(index), "danger");
-
-    card.appendChild(preview);
-    card.appendChild(name);
-    card.appendChild(position);
-    card.appendChild(controls);
-    list.appendChild(card);
+function createFileWorkshop() {
+ const area=document.getElementById("fileTools");
+ area.innerHTML=`
+  <div class="card">
+   <h3>Document Workshop</h3>
+   <p class="muted">Combine PDFs and pictures into one downloadable PDF.</p>
+   <label>Course or document name</label>
+   <input id="pdfCourseName" placeholder="e.g. MCB 307 Immunology">
+   <label>Select PDF and image files</label>
+   <input id="filePicker" type="file" multiple accept=".pdf,image/jpeg,image/png,image/webp">
+   <p class="muted">Supported: PDF, JPG, PNG and WebP.</p>
+   <div id="selectedFileList"></div>
+   <button class="action" onclick="combineFiles()">Combine into one PDF</button>
+   <button class="secondary" onclick="clearFiles()">Clear selection</button>
+   <p id="fileStatus" class="muted"></p>
+  </div>
+ `;
+ document.getElementById("filePicker").addEventListener("change",event=>{
+  Array.from(event.target.files).forEach(file=>{
+   selectedFiles.push({file:file,rotation:0});
   });
+  renderFileList();
+ });
 }
 
-function move(index, direction) {
-  const target = index + direction;
-  if (target < 0 || target >= files.length) return;
+function renderFileList() {
+ const list=document.getElementById("selectedFileList");
+ list.innerHTML="";
+ if(!selectedFiles.length) {
+  list.innerHTML='<p class="empty">No files selected yet.</p>';
+  return;
+ }
+ selectedFiles.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const title=document.createElement("strong");
+  title.textContent=(index+1)+". "+item.file.name;
+  const preview=document.createElement("div");
+  const actions=document.createElement("div");
+  actions.className="file-actions";
 
-  [files[index], files[target]] = [files[target], files[index]];
-  renderList();
-}
+  const moveUp=document.createElement("button");
+  moveUp.className="secondary";
+  moveUp.textContent="↑";
+  moveUp.disabled=index===0;
+  moveUp.onclick=()=>moveFile(index,-1);
 
-function rotate(index, amount) {
-  files[index].rotation = (files[index].rotation + amount + 360) % 360;
-  renderList();
-}
+  const moveDown=document.createElement("button");
+  moveDown.className="secondary";
+  moveDown.textContent="↓";
+  moveDown.disabled=index===selectedFiles.length-1;
+  moveDown.onclick=()=>moveFile(index,1);
 
-function remove(index) {
-  const item = files[index];
-  if (item.previewURL) URL.revokeObjectURL(item.previewURL);
-  files.splice(index, 1);
-  renderList();
-}
+  const remove=document.createElement("button");
+  remove.className="secondary";
+  remove.textContent="Remove";
+  remove.onclick=()=>{
+   selectedFiles.splice(index,1);
+   renderFileList();
+  };
 
-document.getElementById("modalClose").addEventListener("click", () => {
-  document.getElementById("modal").style.display = "none";
-});
+  actions.append(moveUp,moveDown,remove);
 
-document.getElementById("modal").addEventListener("click", event => {
-  if (event.target.id === "modal") {
-    document.getElementById("modal").style.display = "none";
+  if(item.file.type.startsWith("image/")) {
+   const img=document.createElement("img");
+   img.className="file-preview";
+   img.src=URL.createObjectURL(item.file);
+   img.style.transform="rotate("+item.rotation+"deg)";
+   img.onclick=()=>openPreview(img.src);
+   preview.appendChild(img);
+
+   const rotate=document.createElement("button");
+   rotate.className="secondary";
+   rotate.textContent="Rotate 90°";
+   rotate.onclick=()=>{
+    item.rotation=(item.rotation+90)%360;
+    renderFileList();
+   };
+   actions.appendChild(rotate);
+  } else {
+   const pdfImage=document.createElement("img");
+   pdfImage.className="file-preview";
+   pdfImage.alt="PDF first page preview";
+   pdfImage.onclick=()=>openPreview(pdfImage.src);
+   preview.appendChild(pdfImage);
+   makePDFPreview(item,pdfImage);
   }
-});
 
-async function rotatedImageBytes(item) {
-  const bitmap = await createImageBitmap(item.file);
-  const angle = item.rotation * Math.PI / 180;
-  const swap = item.rotation === 90 || item.rotation === 270;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = swap ? bitmap.height : bitmap.width;
-  canvas.height = swap ? bitmap.width : bitmap.height;
-
-  const ctx = canvas.getContext("2d");
-  ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.rotate(angle);
-  ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
-  bitmap.close();
-
-  const blob = await new Promise(resolve =>
-    canvas.toBlob(resolve, "image/jpeg", 0.92)
-  );
-
-  if (!blob) throw new Error("Could not process an image.");
-  return new Uint8Array(await blob.arrayBuffer());
+  card.append(title,preview,actions);
+  list.appendChild(card);
+ });
 }
 
-buildButton.addEventListener("click", async () => {
-  if (!files.length) {
-    status("Please select at least one file.");
-    return;
+async function makePDFPreview(item,img) {
+ try {
+  const bytes=await item.file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
+  const page=await pdf.getPage(1);
+  const viewport=page.getViewport({scale:0.65});
+  const canvas=document.createElement("canvas");
+  const context=canvas.getContext("2d");
+  canvas.width=viewport.width;
+  canvas.height=viewport.height;
+  await page.render({canvasContext:context,viewport:viewport}).promise;
+  img.src=canvas.toDataURL("image/png");
+ } catch(error) {
+  img.alt="PDF preview unavailable";
+ }
+}
+
+function moveFile(index,direction) {
+ const next=index+direction;
+ if(next<0||next>=selectedFiles.length) return;
+ const temp=selectedFiles[index];
+ selectedFiles[index]=selectedFiles[next];
+ selectedFiles[next]=temp;
+ renderFileList();
+}
+
+function openPreview(src) {
+ let modal=document.getElementById("previewModal");
+ if(!modal) {
+  modal=document.createElement("div");
+  modal.id="previewModal";
+  modal.innerHTML='<img id="largePreview" alt="Document preview" onclick="event.stopPropagation()">';
+  modal.onclick=()=>modal.style.display="none";
+  document.body.appendChild(modal);
+ }
+ document.getElementById("largePreview").src=src;
+ modal.style.display="flex";
+}
+
+function clearFiles() {
+ selectedFiles=[];
+ renderFileList();
+ document.getElementById("fileStatus").textContent="Selection cleared.";
+}
+
+async function imageToJpeg(item) {
+ const bitmap=await createImageBitmap(item.file);
+ const canvas=document.createElement("canvas");
+ const rotated=item.rotation%180!==0;
+ canvas.width=rotated?bitmap.height:bitmap.width;
+ canvas.height=rotated?bitmap.width:bitmap.height;
+ const ctx=canvas.getContext("2d");
+ ctx.translate(canvas.width/2,canvas.height/2);
+ ctx.rotate(item.rotation*Math.PI/180);
+ ctx.drawImage(bitmap,-bitmap.width/2,-bitmap.height/2);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.92));
+ return new Uint8Array(await blob.arrayBuffer());
+}
+
+async function combineFiles() {
+ const status=document.getElementById("fileStatus");
+ if(!selectedFiles.length) {
+  status.textContent="Select at least one file first.";
+  return;
+ }
+ if(!window.PDFLib) {
+  status.textContent="PDF library could not load. Check your internet connection.";
+  return;
+ }
+ status.textContent="Preparing your combined PDF. Please wait...";
+ try {
+  const {PDFDocument,degrees}=PDFLib;
+  const output=await PDFDocument.create();
+
+  for(const item of selectedFiles) {
+   const file=item.file;
+   if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")) {
+    const source=await PDFDocument.load(await file.arrayBuffer());
+    const copied=await output.copyPages(source,source.getPageIndices());
+    copied.forEach(page=>output.addPage(page));
+   } else if(file.type.startsWith("image/")) {
+    let bytes=await imageToJpeg(item);
+    const image=await output.embedJpg(bytes);
+    const page=output.addPage([595.28,841.89]);
+    const maxWidth=555;
+    const maxHeight=800;
+    const scale=Math.min(maxWidth/image.width,maxHeight/image.height);
+    const width=image.width*scale;
+    const height=image.height*scale;
+    page.drawImage(image,{
+     x:(595.28-width)/2,
+     y:(841.89-height)/2,
+     width:width,
+     height:height,
+     rotate:degrees(0)
+    });
+   }
   }
 
-  if (!window.PDFLib) {
-    status("PDF library did not load. Check your internet connection and reload.");
-    return;
+  if(output.getPageCount()===0) {
+   status.textContent="No readable pages were found.";
+   return;
   }
 
-  buildButton.disabled = true;
-  status("Preparing your PDF. Please wait...");
+  const bytes=await output.save();
+  const blob=new Blob([bytes],{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  const name=(document.getElementById("pdfCourseName").value||"OHARA-Combined-Notes").trim();
+  link.href=url;
+  link.download=name.replace(/[^a-z0-9-_]/gi,"-")+".pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  status.textContent="Your combined PDF is ready. Check your Downloads folder.";
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ } catch(error) {
+  console.error(error);
+  status.textContent="Could not combine files. Check that your PDFs and images are valid.";
+ }
+}
 
-  try {
-    const output = await PDFLib.PDFDocument.create();
-
-    for (let i = 0; i < files.length; i++) {
-      const item = files[i];
-      status(`Processing file ${i + 1} of ${files.length}: ${item.file.name}`);
-
-      if (isPDF(item.file)) {
-        const bytes = await item.file.arrayBuffer();
-        const source = await PDFLib.PDFDocument.load(bytes);
-        const pages = await output.copyPages(source, source.getPageIndices());
-        pages.forEach(page => output.addPage(page));
-      } else {
-        const bytes = await rotatedImageBytes(item);
-        const image = await output.embedJpg(bytes);
-        const page = output.addPage([595.28, 841.89]);
-
-        const margin = 24;
-        const maxWidth = page.getWidth() - margin * 2;
-        const maxHeight = page.getHeight() - margin * 2;
-        const scale = Math.min(
-          maxWidth / image.width,
-          maxHeight / image.height
-        );
-
-        const width = image.width * scale;
-        const height = image.height * scale;
-
-        page.drawImage(image, {
-          x: (page.getWidth() - width) / 2,
-          y: (page.getHeight() - height) / 2,
-          width,
-          height
-        });
-      }
-    }
-
-    status("Creating download...");
-    const result = await output.save();
-    const blob = new Blob([result], {type: "application/pdf"});
-    const url = URL.createObjectURL(blob);
-
-    const course = document.getElementById("courseName").value.trim()
-      .replace(/[^a-z0-9-_ ]/gi, "")
-      .replace(/\s+/g, "_") || "OHARA_DOCUMENT";
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = course + ".pdf";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    status("PDF created successfully! Check your Downloads folder.");
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-
-  } catch (error) {
-    console.error(error);
-    status("Something went wrong: " + error.message);
-  } finally {
-    buildButton.disabled = false;
-  }
+window.addEventListener("load",()=>{
+ createFileWorkshop();
+ startMissions();
+ renderFileList();
 });
-
-clearButton.addEventListener("click", () => {
-  files.forEach(item => {
-    if (item.previewURL) URL.revokeObjectURL(item.previewURL);
-  });
-
-  files = [];
-  renderList();
-  status("Selection cleared.");
-});
-
-renderList();
 </script>
-
 </body>
 </html>
